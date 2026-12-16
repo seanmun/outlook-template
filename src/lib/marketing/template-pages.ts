@@ -56,6 +56,16 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     tips: ["Change the colours of each decoration in its settings, for example to match your brand or a winter theme without Christmas.", "Put the closing dates in bold; they are what people look for.", "The decorations are colour blocks and text, so they show even when Outlook blocks pictures."],
   },
   {
+    slug: "holiday-party-invitation",
+    exampleId: "holiday-party",
+    name: "Holiday party invitation",
+    heading: "Holiday party invitation email template for Outlook",
+    description: "A free Outlook email template for inviting colleagues to the office holiday or Christmas party: a snowman and a wrapped present drawn without a single picture, the date and place in bold, and one button to say yes.",
+    goodFor: ["The office holiday or Christmas party", "A gift swap or Secret Santa", "A team lunch before the break", "A winter social for families"],
+    contains: ["A band of snowflakes", "A snowman with a present, made of coloured squares", "Headline and a short message with the date and place in bold", "One button, for example “I’ll be there”", "A candy cane stripe", "Footer saying how to decline"],
+    tips: ["Say what people should bring, and what it should cost, so nobody has to ask.", "Put the date, time and place in bold near the top.", "Change the scarf, present and ribbon colours in the decoration's settings to match your brand."],
+  },
+  {
     slug: "email-campaign-results",
     exampleId: "campaign-results",
     name: "Email campaign results",

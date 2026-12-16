@@ -6,10 +6,10 @@ import { alignedBlock, moduleRow, TABLE_ATTRS } from "./shared";
 
 /**
  * Seasonal decorations drawn with nothing but coloured table cells and text characters, so they
- * need no picture and survive Outlook's Word engine: a pixel-art Christmas tree, a candy cane
- * stripe and a row of snowflakes.
+ * need no picture and survive Outlook's Word engine: a pixel-art Christmas tree, a snowman with
+ * a present, a candy cane stripe and a row of snowflakes.
  */
-export const DECORATION_DESIGNS = ["tree", "candy", "snow"] as const;
+export const DECORATION_DESIGNS = ["tree", "snowman", "candy", "snow"] as const;
 export type DecorationDesign = (typeof DECORATION_DESIGNS)[number];
 
 const Content = z.object({});
@@ -51,6 +51,35 @@ const TREE = [
 const TRUNK = "#7a4a21";
 /** Square size in px for sizes 1 to 3. */
 const TREE_SQUARE = [8, 12, 16];
+
+/** The snowman: K outline, hat, eyes and buttons, W snow, N nose, C scarf. Drawn with an outline so it shows on white. */
+const SNOWMAN = [
+  "....KKKKK....",
+  "....KKKKK....",
+  "....KKKKK....",
+  "..KKKKKKKKK..",
+  "...KWWWWWK...",
+  "..KWWKWKWWK..",
+  "..KWWWNNNWK..",
+  "..KWWWWWWWK..",
+  "...KWWWWWK...",
+  "..CCCCCCCCC..",
+  ".KWWWWWWCCWK.",
+  "KWWWWWKWCCWWK",
+  "KWWWWWWWWWWWK",
+  "KWWWWWKWWWWWK",
+  "KWWWWWWWWWWWK",
+  "KWWWWWKWWWWWK",
+  "KWWWWWWWWWWWK",
+  ".KWWWWWWWWWK.",
+  "..KKKKKKKKK..",
+];
+/** The present that stands beside the snowman, on the same ground: P box, R ribbon and bow. */
+const PRESENT = ["..RR.RR..", "...RRR...", "PPPPRPPPP", "PPPPRPPPP", ".PPPRPPP.", ".PPPRPPP.", ".RRRRRRR.", ".PPPRPPP.", ".PPPRPPP.", ".PPPRPPP."];
+const SNOWMAN_SCENE = SNOWMAN.map((row, i) => `${row}.${PRESENT[i - (SNOWMAN.length - PRESENT.length)] ?? ".".repeat(PRESENT[0].length)}`);
+const SNOWMAN_SQUARE = [7, 10, 14];
+const INK = "#2b2f36";
+const CARROT = "#f28c28";
 /** Stripe height in px for sizes 1 to 3. */
 const CANDY_HEIGHT = [6, 10, 14];
 /** Snowflake text size in px for sizes 1 to 3. */
@@ -73,16 +102,23 @@ function fixedTable(width: number, cells: string): string {
   return `<table ${TABLE_ATTRS} width="${width}" style="${style({ width: `${width}px`, "border-collapse": "collapse" })}"><tr>${cells}</tr></table>`;
 }
 
-function tree(s: S): string {
-  const u = TREE_SQUARE[s.size - 1];
-  const colors: Record<string, string | null> = { G: safeColor(s.color), S: safeColor(s.accentColor), O: safeColor(s.accentColor), T: TRUNK, ".": null };
-  const width = TREE[0].length * u;
-  const rows = TREE.map((row) => {
+/** A picture made of squares: one character per square, each row its own table of the same width. */
+function squares(grid: string[], u: number, colors: Record<string, string | null>): string {
+  const width = grid[0].length * u;
+  const rows = grid.map((row) => {
     // Neighbouring squares of one colour become a single wider cell.
     const runs = row.match(/(.)\1*/g) ?? [];
     return `<tr><td style="font-size:0;line-height:0;">${fixedTable(width, runs.map((run) => block(run.length * u, u, colors[run[0]])).join(""))}</td></tr>`;
   });
   return `<table ${TABLE_ATTRS} width="${width}" style="${style({ width: `${width}px`, "border-collapse": "collapse" })}">${rows.join("")}</table>`;
+}
+
+function tree(s: S): string {
+  return squares(TREE, TREE_SQUARE[s.size - 1], { G: safeColor(s.color), S: safeColor(s.accentColor), O: safeColor(s.accentColor), T: TRUNK, ".": null });
+}
+
+function snowman(s: S): string {
+  return squares(SNOWMAN_SCENE, SNOWMAN_SQUARE[s.size - 1], { K: INK, W: "#ffffff", N: CARROT, C: safeColor(s.color), P: safeColor(s.color), R: safeColor(s.accentColor), ".": null });
 }
 
 function candy(s: S, available: number): string {
@@ -113,7 +149,7 @@ function snow(s: S, available: number, fontFamily: string): string {
 export const decorationModule = defineModule<C, S>({
   type: "decoration",
   name: "Holiday decoration",
-  description: "A seasonal decoration made without pictures: a Christmas tree, a candy cane stripe or a row of snowflakes.",
+  description: "A seasonal decoration made without pictures: a Christmas tree, a snowman with a present, a candy cane stripe or a row of snowflakes.",
   brands: "all",
   contentSchema: Content,
   settingsSchema: Settings,
@@ -137,6 +173,7 @@ export const decorationModule = defineModule<C, S>({
       kind: "select",
       options: [
         { value: "tree", label: "Christmas tree" },
+        { value: "snowman", label: "Snowman with a present" },
         { value: "candy", label: "Candy cane stripe" },
         { value: "snow", label: "Snowflakes" },
       ],
@@ -158,11 +195,11 @@ export const decorationModule = defineModule<C, S>({
     { key: "padding", label: "Padding", kind: "padding" },
   ],
   aiGuidance:
-    'For seasonal and holiday emails only; never add one to an ordinary email. design "tree" is a green tree (color) with a star and ornaments (accentColor). design "candy" is a full-width stripe alternating color and accentColor (red #c8102e and white #ffffff look right). design "snow" is a row of snowflakes in color; give it a backgroundColor they stand out against.',
+    'For seasonal and holiday emails only; never add one to an ordinary email. design "tree" is a green tree (color) with a star and ornaments (accentColor). design "snowman" is a snowman beside a present: the scarf and the box take color, the ribbon accentColor (red #c8102e with gold #f2b705 look right). design "candy" is a full-width stripe alternating color and accentColor (red #c8102e and white #ffffff look right). design "snow" is a row of snowflakes in color; give it a backgroundColor they stand out against.',
   render: (ctx) => {
     const s = ctx.settings;
     const available = Math.max(60, ctx.contentWidth - s.padding.left - s.padding.right);
-    const inner = s.design === "tree" ? tree(s) : s.design === "candy" ? candy(s, available) : snow(s, available, ctx.brand.fontFamily);
+    const inner = s.design === "tree" ? tree(s) : s.design === "snowman" ? snowman(s) : s.design === "candy" ? candy(s, available) : snow(s, available, ctx.brand.fontFamily);
     return moduleRow({ rowAttrs: ctx.rowAttrs, background: s.backgroundColor, padding: s.padding, align: s.align, inner: alignedBlock(s.align, inner) });
   },
 });

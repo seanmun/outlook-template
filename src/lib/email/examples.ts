@@ -162,6 +162,24 @@ export const EXAMPLES: EmailExample[] = [
       ]),
   },
   {
+    id: "holiday-party",
+    name: "Holiday party invite",
+    blurb: "A snowman, a present and one button to say yes.",
+    brandId: "plain",
+    build: () =>
+      build("plain", "Example: holiday party invite", "You're invited: the holiday party", [
+        add("decoration", null, { design: "snow", size: 2, backgroundColor: "#14304a", color: "#ffffff", padding: { top: 14, right: 20, bottom: 14, left: 20 } }),
+        add("decoration", null, { design: "snowman", size: 3, color: CANDY_RED, accentColor: "#f2b705", padding: { top: 32, right: 40, bottom: 8, left: 40 } }),
+        add("text", {
+          headline: "You're invited to the holiday party",
+          body: "Food, music and a gift swap. Bring a wrapped present worth about $20 if you want to join in.\n\n**Thursday 17 December, 16:00** in the Atrium. Partners and kids are welcome.",
+        }, { align: "center", headlineSize: 30 }),
+        add("cta", { label: "I'll be there" }, { align: "center" }),
+        add("decoration", null, { design: "candy", size: 2, color: CANDY_RED, accentColor: "#ffffff", padding: { top: 24, right: 0, bottom: 0, left: 0 } }),
+        add("footer", { body: "Your company · Internal communication\n\nCan't make it? Reply to this email so we can plan the food." }),
+      ]),
+  },
+  {
     // The four reports below are number-first: tiles for the headline figures, then what they mean.
     // Every figure is invented, and adds up, so the sender can see where their own numbers go.
     id: "campaign-results",

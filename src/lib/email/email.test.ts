@@ -466,6 +466,16 @@ describe("holiday decoration block", () => {
     expect(html).toContain('bgcolor="#f2b705"');
   });
 
+  it("draws the snowman and present from coloured cells only, every row the same width", () => {
+    const html = render({ design: "snowman", size: 2, color: "#c8102e", accentColor: "#f2b705" });
+    expect(html).not.toContain("<img");
+    // 19 rows of 23 squares at 10px: each row is its own 230px table whose cells add up to 230.
+    const rows = [...html.matchAll(/<table[^>]*width="230"[^>]*><tr>(<td width=.*?)<\/tr><\/table>/g)];
+    expect(rows).toHaveLength(19);
+    for (const row of rows) expect([...row[1].matchAll(/<td width="(\d+)"/g)].reduce((sum, c) => sum + Number(c[1]), 0)).toBe(230);
+    for (const color of ["#c8102e", "#f2b705", "#ffffff", "#2b2f36", "#f28c28"]) expect(html).toContain(`bgcolor="${color}"`);
+  });
+
   it("draws a candy stripe that fills the width exactly and starts and ends on the main colour", () => {
     const html = render({ design: "candy", size: 2, color: "#c8102e", accentColor: "#ffffff", padding: { top: 0, right: 0, bottom: 0, left: 0 } });
     const cells = [...html.matchAll(/<td width="(\d+)" height="10" bgcolor="(#[0-9a-f]{6})"/g)];
