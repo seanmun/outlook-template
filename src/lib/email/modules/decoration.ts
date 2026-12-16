@@ -26,12 +26,10 @@ type C = z.infer<typeof Content>;
 type S = z.infer<typeof Settings>;
 
 /**
- * The tree, one character per square: G tree, S star, O ornament, T trunk, "." nothing.
+ * The tree, one character per square: G tree, O ornament, T trunk, "." nothing.
  * Every row is the same length, so each renders as a table of the same width and they stack exactly.
  */
 const TREE = [
-  ".......S.......",
-  "......SSS......",
   ".......G.......",
   "......GGG......",
   ".....GGOGG.....",
@@ -114,7 +112,7 @@ function squares(grid: string[], u: number, colors: Record<string, string | null
 }
 
 function tree(s: S): string {
-  return squares(TREE, TREE_SQUARE[s.size - 1], { G: safeColor(s.color), S: safeColor(s.accentColor), O: safeColor(s.accentColor), T: TRUNK, ".": null });
+  return squares(TREE, TREE_SQUARE[s.size - 1], { G: safeColor(s.color), O: safeColor(s.accentColor), T: TRUNK, ".": null });
 }
 
 function snowman(s: S): string {
@@ -195,7 +193,7 @@ export const decorationModule = defineModule<C, S>({
     { key: "padding", label: "Padding", kind: "padding" },
   ],
   aiGuidance:
-    'For seasonal and holiday emails only; never add one to an ordinary email. design "tree" is a green tree (color) with a star and ornaments (accentColor). design "snowman" is a snowman beside a present: the scarf and the box take color, the ribbon accentColor (red #c8102e with gold #f2b705 look right). design "candy" is a full-width stripe alternating color and accentColor (red #c8102e and white #ffffff look right). design "snow" is a row of snowflakes in color; give it a backgroundColor they stand out against.',
+    'For seasonal and holiday emails only; never add one to an ordinary email. design "tree" is a green tree (color) with ornaments (accentColor). design "snowman" is a snowman beside a present: the scarf and the box take color, the ribbon accentColor (red #c8102e with gold #f2b705 look right). design "candy" is a full-width stripe alternating color and accentColor (red #c8102e and white #ffffff look right). design "snow" is a row of snowflakes in color; give it a backgroundColor they stand out against.',
   render: (ctx) => {
     const s = ctx.settings;
     const available = Math.max(60, ctx.contentWidth - s.padding.left - s.padding.right);

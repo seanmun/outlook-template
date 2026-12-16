@@ -52,7 +52,7 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     heading: "Holiday greeting email template for Outlook",
     description: "A free Outlook email template for a holiday or Christmas greeting to colleagues: a Christmas tree, candy cane stripes and snowflakes drawn without a single picture, so nothing is blocked or left as an empty box, plus your message and the office closing dates.",
     goodFor: ["A holiday greeting from the leadership or People team", "Office closing dates over the break", "Holiday party invitations", "A year-end thank-you"],
-    contains: ["Candy cane stripes at the top and bottom", "A band of snowflakes", "A Christmas tree made of coloured squares, with a star and ornaments", "Headline and a short message with the closing dates in bold", "One button, for example “See the holiday schedule”", "Footer"],
+    contains: ["Candy cane stripes at the top and bottom", "A band of snowflakes", "A Christmas tree made of coloured squares, with ornaments", "Headline and a short message with the closing dates in bold", "One button, for example “See the holiday schedule”", "Footer"],
     tips: ["Change the colours of each decoration in its settings, for example to match your brand or a winter theme without Christmas.", "Put the closing dates in bold; they are what people look for.", "The decorations are colour blocks and text, so they show even when Outlook blocks pictures."],
   },
   {

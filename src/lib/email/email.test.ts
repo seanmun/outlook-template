@@ -460,8 +460,8 @@ describe("holiday decoration block", () => {
   it("draws the tree from coloured cells only, every row the same width", () => {
     const html = render({ design: "tree", size: 2 });
     expect(html).not.toContain("<img");
-    // 17 rows of 15 squares at 12px: each row is its own 180px table.
-    expect(html.match(/<table[^>]*width="180"[^>]*><tr><td width=/g)).toHaveLength(17);
+    // 15 rows of 15 squares at 12px: each row is its own 180px table.
+    expect(html.match(/<table[^>]*width="180"[^>]*><tr><td width=/g)).toHaveLength(15);
     expect(html).toContain('bgcolor="#1f7a3d"');
     expect(html).toContain('bgcolor="#f2b705"');
   });
