@@ -51,6 +51,9 @@ function build(brandId: string, title: string, subject: string, ops: Operation[]
   return applied.doc;
 }
 
+const CANDY_RED = "#c8102e";
+const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 };
+
 /* ----- Pieces the report templates share ----- */
 
 const SIDE = { right: 40, left: 40 };
@@ -135,6 +138,27 @@ export const EXAMPLES: EmailExample[] = [
         add("cta", { label: "Check system status" }, { align: "left" }),
         add("divider"),
         add("footer", { body: "Copperfield Group · IT Operations\n\nFor urgent issues during the window, call the service desk." }),
+      ]),
+  },
+  {
+    // Decorated without a single picture: the tree, stripes and snowflakes are table cells and text.
+    id: "holiday-greeting",
+    name: "Holiday greeting",
+    blurb: "A tree, candy cane stripes and snow. No pictures needed.",
+    brandId: "plain",
+    build: () =>
+      build("plain", "Example: holiday greeting", "Happy holidays from all of us", [
+        add("decoration", null, { design: "candy", size: 2, color: CANDY_RED, accentColor: "#ffffff", padding: NO_PADDING }),
+        add("decoration", null, { design: "snow", size: 2, backgroundColor: "#14532d", color: "#ffffff", padding: { top: 14, right: 20, bottom: 14, left: 20 } }),
+        add("decoration", null, { design: "tree", size: 3, padding: { top: 32, right: 40, bottom: 8, left: 40 } }),
+        add("text", {
+          headline: "Happy holidays",
+          body: "Thank you for everything you did this year. We hope the break brings you rest, good food and time with the people you like most.\n\n**The office is closed from 24 December to 1 January.** We are back on Monday 4 January.",
+        }, { align: "center", headlineSize: 30 }),
+        add("cta", { label: "See the holiday schedule" }, { align: "center" }),
+        add("decoration", null, { design: "snow", size: 1, color: "#9db4c8", padding: { top: 8, right: 40, bottom: 24, left: 40 } }),
+        add("decoration", null, { design: "candy", size: 2, color: CANDY_RED, accentColor: "#ffffff", padding: NO_PADDING }),
+        add("footer", { body: "Your company · Internal communication\n\nSent with warm wishes from the People team." }),
       ]),
   },
   {

@@ -449,3 +449,36 @@ describe("list spacing", () => {
     for (const prop of ["margin-top:0", "margin-bottom:0", "padding-top:0", "padding-bottom:0", "margin-left:24px"]) expect(ul).toContain(prop);
   });
 });
+
+describe("holiday decoration block", () => {
+  const render = (settings: Record<string, unknown>) => {
+    const brand = requireBrand("plain");
+    const m = createModuleInstance("decoration", brand, "d1");
+    return renderEmailHtml({ ...newEmailDocument("plain", "t"), modules: [{ ...m, settings: { ...m.settings, ...settings } }] }, { resolveImage: () => null });
+  };
+
+  it("draws the tree from coloured cells only, every row the same width", () => {
+    const html = render({ design: "tree", size: 2 });
+    expect(html).not.toContain("<img");
+    // 17 rows of 15 squares at 12px: each row is its own 180px table.
+    expect(html.match(/<table[^>]*width="180"[^>]*><tr><td width=/g)).toHaveLength(17);
+    expect(html).toContain('bgcolor="#1f7a3d"');
+    expect(html).toContain('bgcolor="#f2b705"');
+  });
+
+  it("draws a candy stripe that fills the width exactly and starts and ends on the main colour", () => {
+    const html = render({ design: "candy", size: 2, color: "#c8102e", accentColor: "#ffffff", padding: { top: 0, right: 0, bottom: 0, left: 0 } });
+    const cells = [...html.matchAll(/<td width="(\d+)" height="10" bgcolor="(#[0-9a-f]{6})"/g)];
+    expect(cells.length % 2).toBe(1);
+    expect(cells.reduce((sum, c) => sum + Number(c[1]), 0)).toBe(600);
+    expect(cells[0][2]).toBe("#c8102e");
+    expect(cells[cells.length - 1][2]).toBe("#c8102e");
+  });
+
+  it("writes snowflakes as text in the chosen colour", () => {
+    const html = render({ design: "snow", color: "#ffffff", backgroundColor: "#14532d" });
+    expect(html).toContain("&#10053;");
+    expect(html).toContain("color:#ffffff");
+  });
+});
+

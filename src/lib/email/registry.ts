@@ -10,6 +10,7 @@ import { getBrand, type Brand } from "./brands";
 import { COLUMNS_TYPE, EmailDocumentSchema, type EmailDocument, type ModuleInstance } from "./document";
 import { COLUMN_LAYOUTS, columnsModule, type ColumnLayout } from "./modules/columns";
 import { ctaModule } from "./modules/cta";
+import { decorationModule } from "./modules/decoration";
 import { dividerModule } from "./modules/divider";
 import { footerModule } from "./modules/footer";
 import { headerModule } from "./modules/header";
@@ -18,7 +19,7 @@ import { socialModule } from "./modules/social";
 import { textModule } from "./modules/text";
 import type { AnyModuleDefinition } from "./modules/types";
 
-export const MODULES: AnyModuleDefinition[] = [headerModule, heroModule, textModule, ctaModule, dividerModule, socialModule, columnsModule, footerModule];
+export const MODULES: AnyModuleDefinition[] = [headerModule, heroModule, textModule, ctaModule, dividerModule, decorationModule, socialModule, columnsModule, footerModule];
 
 export function getModule(type: string): AnyModuleDefinition | undefined {
   return MODULES.find((m) => m.type === type);
