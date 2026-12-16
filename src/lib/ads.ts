@@ -15,7 +15,7 @@
  * not the home page rails, the inline slot, or the export dialog line.
  * Flip to true and deploy to turn them on.
  */
-export const ADS_ENABLED = false;
+export const ADS_ENABLED = true;
 
 export type AdSize = "160x600" | "300x250";
 
